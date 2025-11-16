@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enciclopedia de Musculación Avanzada 2.0</title>
+    <!-- Incluyendo Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configuración de la fuente Inter y paleta de colores moderna -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #eef2ff; /* Fondo muy claro, casi blanco-azulado */
+        }
+        .main-card {
+            background-color: white;
+            border-radius: 1.5rem; /* rounded-3xl */
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05); /* Sombra suave y profunda */
+            padding: 2.5rem; /* p-10 */
+        }
+        .section-title {
+            position: relative;
+            padding-bottom: 0.5rem;
+            margin-bottom: 2rem;
+            font-weight: 800;
+            color: #1f2937; /* Gris oscuro para el título */
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 80px;
+            height: 6px;
+            background-color: #0d9488; /* Teal más fuerte */
+            border-radius: 9999px;
+        }
+        .muscle-button {
+            transition: all 0.2s;
+            border: 2px solid #e0f2f7;
+        }
+        .muscle-button.active {
+            background-color: #0d9488; /* Teal */
+            color: white;
+            border-color: #0d9488;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(13, 148, 136, 0.4);
+        }
+        .exercise-item {
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .exercise-item:hover {
+            transform: translateX(4px);
+            border-left-color: #10b981 !important;
+        }
+        .exercise-item.active {
+            background-color: #f0fdf4; /* Verde claro activo */
+            border-left-color: #10b981 !important;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-12">
+
+    <!-- CABECERA PRINCIPAL -->
+    <header class="main-card mb-10 border-t-8 border-teal-600">
+        <h1 class="text-5xl md:text-6xl font-extrabold text-gray-900 mb-2 tracking-tight">
+            Enciclopedia Biomecánica <span class="text-teal-600">Avanzada 2.0</span>
+        </h1>
+        <p class="text-xl text-gray-500 mt-4">Análisis detallado de técnica, variantes de ejecución y terminología.</p>
+    </header>
+
+    <!-- TERMINOLOGÍA -->
+    <section id="terminologia" class="main-card mb-12">
+        <h2 class="section-title text-3xl">0. Terminología y Conceptos Clave</h2>
+        <p class="text-gray-600 mb-8">Comprende los términos esenciales para optimizar tu entrenamiento y aplicar la teoría de manera efectiva.</p>
+
+        <div id="terminology-grid" class="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
+            <!-- Contenido dinámico de terminología -->
+        </div>
+    </section>
+
+    <!-- TEORÍA Y FUNDAMENTOS -->
+    <section id="teoria" class="main-card mb-12">
+        <h2 class="section-title text-3xl text-gray-800">1. Fundamentos Biomecánicos</h2>
+
+        <!-- BLOQUE DE TÉCNICA Y MOVIMIENTO -->
+        <div class="grid md:grid-cols-2 gap-8 mb-8">
+            <div class="bg-gray-50 p-6 rounded-2xl border border-gray-100">
+                <h3 class="text-2xl font-bold text-teal-600 mb-4 flex items-center">
+                    <svg class="w-7 h-7 mr-2 text-teal-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                    Técnica y Cadencia
+                </h3>
+                <ul class="space-y-4 text-gray-700">
+                    <li class="p-3 bg-white rounded-lg shadow-md border-l-4 border-teal-400">
+                        <strong class="font-semibold text-gray-900">Fase Concéntrica (Positiva):</strong> Rápida o explosiva (1 segundo). La velocidad en esta fase facilita el reclutamiento de fibras tipo II (fuerza).
+                    </li>
+                    <li class="p-3 bg-white rounded-lg shadow-md border-l-4 border-teal-400">
+                        <strong class="font-semibold text-gray-900">Fase Excéntrica (Negativa):</strong> Lenta y controlada (3 segundos). La fase excéntrica es la principal generadora de daño muscular controlado y superior para la hipertrofia.
+                    </li>
+                    <li class="p-3 bg-white rounded-lg shadow-md border-l-4 border-teal-400">
+                        <strong class="font-semibold text-gray-900">Tensión Continua:</strong> Evitar la relajación en el punto de bloqueo articular (ej. codos, rodillas) y mantener la tensión muscular a lo largo de todo el ROM.
+                    </li>
+                </ul>
+            </div>
+            <div class="bg-gray-50 p-6 rounded-2xl border border-gray-100">
+                <h3 class="text-2xl font-bold text-teal-600 mb-4 flex items-center">
+                    <svg class="w-7 h-7 mr-2 text-teal-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    Volumen y Recuperación
+                </h3>
+                <ul class="space-y-4 text-gray-700">
+                    <li class="p-3 bg-white rounded-lg shadow-md border-l-4 border-teal-400">
+                        <strong class="font-semibold text-gray-900">Descanso:</strong> 120 a 240 segundos para ejercicios compuestos; 60 a 90 segundos para aislamiento. Permite la regeneración de la fosfocreatina.
+                    </li>
+                    <li class="p-3 bg-white rounded-lg shadow-md border-l-4 border-teal-400">
+                        <strong class="font-semibold text-gray-900">Series Efectivas (SE):</strong> 10-20 SE por grupo muscular a la semana. Una serie se considera efectiva si se acerca al fallo (RPE 7-10).
+                    </li>
+                    <li class="p-3 bg-white rounded-lg shadow-md border-l-4 border-teal-400">
+                        <strong class="font-semibold text-gray-900">Estructura del Entrenamiento:</strong> Priorizar la inclusión de ejercicios que trabajen el músculo en su posición estirada (ej. Curl Inclinado para Bíceps) para maximizar la hipertrofia.
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- TABLA DE INTENSIDAD Y OBJETIVOS -->
+    <section id="intensidad" class="main-card mb-12">
+        <h2 class="section-title text-3xl text-gray-800">2. Intensidad (% 1RM) y Objetivos</h2>
+
+        <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-gray-200 border border-gray-300 rounded-2xl overflow-hidden">
+                <thead class="bg-teal-600">
+                    <tr>
+                        <th scope="col" class="px-6 py-4 text-left text-sm font-bold text-white uppercase tracking-wider">Objetivo</th>
+                        <th scope="col" class="px-6 py-4 text-left text-sm font-bold text-white uppercase tracking-wider">Intensidad (% 1RM)</th>
+                        <th scope="col" class="px-6 py-4 text-left text-sm font-bold text-white uppercase tracking-wider">Reps por Serie</th>
+                        <th scope="col" class="px-6 py-4 text-left text-sm font-bold text-white uppercase tracking-wider">Énfasis Fisiológico</th>
+                    </tr>
+                </thead>
+                <tbody class="bg-white divide-y divide-gray-100">
+                    <tr class="hover:bg-red-50 transition duration-150">
+                        <td class="px-6 py-4 whitespace-nowrap text-md font-semibold text-red-700">Fuerza Máxima (CNS) 💥</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">85% a 100%</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">1 a 5</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">Adaptación Neural y Alto Reclutamiento de UM</td>
+                    </tr>
+                    <tr class="hover:bg-green-50 transition duration-150">
+                        <td class="px-6 py-4 whitespace-nowrap text-md font-semibold text-teal-700">Hipertrofia (Volumen) 💪</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">60% a 85%</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">6 a 15</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">Tensión Mecánica y Estrés Metabólico</td>
+                    </tr>
+                    <tr class="hover:bg-yellow-50 transition duration-150">
+                        <td class="px-6 py-4 whitespace-nowrap text-md font-semibold text-yellow-800">Resistencia Muscular 🏃</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">40% a 60%</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">15 a 30+</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">Resistencia a la Fatiga y Aumento de Capilares</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- EXPLORADOR DE GRUPOS MUSCULARES (INTERACTIVO) -->
+    <section id="musculos" class="main-card mb-12">
+        <h2 class="section-title text-3xl text-gray-800">3. Explorador de Ejercicios Detallado</h2>
+        <p class="text-gray-600 mb-8">Navega por los grupos musculares. Cada ejercicio incluye su análisis de variantes de ejecución y enfoque muscular detallado.</p>
+
+        <!-- Botones de selección de músculo -->
+        <div id="muscle-buttons" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 mb-8">
+            <!-- Los botones se generarán con JS -->
+        </div>
+        
+        <div class="grid lg:grid-cols-3 gap-8">
+            <!-- Panel Izquierdo: Lista de Ejercicios del Músculo Seleccionado -->
+            <div id="exercise-list-panel" class="lg:col-span-1 bg-white p-4 rounded-xl border border-gray-200 shadow-lg min-h-[400px]">
+                <p class="text-center text-gray-500 font-medium py-10" id="list-placeholder-message">
+                    Selecciona un grupo muscular en la parte superior.
+                </p>
+                <!-- Contenido dinámico de la lista de ejercicios -->
+            </div>
+
+            <!-- Panel Derecho: Detalle del Ejercicio Seleccionado (Card de Detalle) -->
+            <div id="exercise-detail-panel" class="lg:col-span-2 main-card p-6 bg-white border-l-4 border-teal-500 shadow-2xl min-h-[400px]">
+                <h3 class="text-xl font-bold text-gray-900 mb-2">Detalle Biomecánico Avanzado</h3>
+                <p class="text-gray-500" id="detail-placeholder-message">
+                    Haz clic en un ejercicio en la lista izquierda para ver el análisis de sus variantes y el enfoque muscular.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="text-center text-gray-500 text-sm mt-10 p-4">
+        <p>Enciclopedia Interactiva de Musculación - Versión 2.0</p>
+    </footer>
+
+    <script>
+        // Estructura de datos expandida y con enfoque en el detalle biomecánico de las variantes
+        const detailedExerciseData = {
+            'Pectorales': {
+                icon: '🦾',
+                description: 'Músculos principales: Pectoral Mayor (Clavicular, Esternocostal y Abdominal). Función clave: Aducción horizontal y flexión del hombro.',
+                exercises: [
+                    { id: 'pe1', name: 'Press de Banca con Barra', type: 'Compuesto', biomechanics: 'Máximo reclutamiento de fibras debido a la estabilidad. Es fundamental mantener la retracción escapular (hombros hacia atrás) y el arqueo natural de la espalda para proteger la articulación del hombro y acortar el recorrido.',
+                      variants: [
+                        'Plano: Distribuye la tensión de manera uniforme, con mayor activación en las fibras esternocostales (medias).',
+                        'Inclinado (30-45°): Desplaza la carga hacia la cabeza clavicular (Pectoral Superior). Requiere menos peso por menor contribución de la espalda.',
+                        'Declinado (-15°): Enfoque en las fibras inferiores (abdominales). Reduce el riesgo de lesión en el hombro al alinear mejor las fibras.',
+                        'Agarre Cerrado: Reduce el brazo de momento del pectoral y aumenta la activación del Tríceps (principalmente cabeza medial).'
+                    ]},
+                    { id: 'pe2', name: 'Press con Mancuernas', type: 'Compuesto', biomechanics: 'Permite un rango de movimiento (ROM) más profundo y natural que la barra, permitiendo la aducción de los brazos al centro. Esto maximiza la contracción del pectoral en la parte superior del movimiento.',
+                      variants: [
+                        'Plano: Ideal para principiantes por la libertad de movimiento. Permite estirar más el pectoral en la parte baja.',
+                        'Inclinado: La variante más efectiva para el Pectoral Superior, ya que permite una rotación neutra que es más cómoda para el hombro.',
+                        'Rotación Neutra (Martillo): Reduce el estrés en la articulación glenohumeral, excelente para atletas con historial de lesiones en el hombro.'
+                    ]},
+                    { id: 'pe3', name: 'Cruces de Polea / Aperturas', type: 'Simple', biomechanics: 'Ejercicios de aislamiento que mantienen la tensión constante durante todo el ROM. Su función principal es la aducción (unir los brazos) con mínima contribución del tríceps.',
+                      variants: [
+                        'Polea Alta: Enfoca las fibras inferiores (abdominales) del pectoral. La resistencia es máxima cuando las manos están juntas (contracción máxima).',
+                        'Polea Media: Ideal para el estiramiento y trabajo de las fibras medias, excelente como ejercicio de "finisher" o post-fatiga.',
+                        'Máquina Pec Deck: Excelente para la fatiga metabólica, ya que la máquina elimina la necesidad de estabilización y permite concentrarse en la contracción máxima.'
+                    ]},
+                    { id: 'pe4', name: 'Flexiones (Push-ups)', type: 'Compuesto', biomechanics: 'Ejercicio de peso corporal que trabaja todo el pectoral, hombros (deltoides anterior) y tríceps. Es un movimiento de empuje cerrado (en cadena cerrada).',
+                      variants: [
+                        'Manos más anchas: Mayor énfasis en el Pectoral.',
+                        'Manos más juntas (Diamante): Máximo énfasis en el Tríceps (cabeza medial y lateral).',
+                        'Pies elevados: Aumenta la carga y enfoca ligeramente el Pectoral Superior (simulando un press inclinado).'
+                    ]},
+                ]
+            },
+            'Dorsales': {
+                icon: '🦇',
+                description: 'Músculos principales: Latissimus Dorsi (Dorsal Ancho), Romboides, Trapecio (medio/bajo) y Redondo Mayor. Función clave: Tracción y extensión del hombro.',
+                exercises: [
+                    { id: 'do1', name: 'Dominadas / Jalón al Pecho', type: 'Compuesto', biomechanics: 'El Dorsal Ancho es el motor primario. La clave es iniciar el movimiento con la "depresión escapular" (tirar hombros hacia abajo) para asegurar que la espalda trabaje antes que el bíceps.',
+                      variants: [
+                        'Agarre Prono Ancho: Máximo enfoque en el Dorsal Ancho para ganar amplitud. Los codos deben apuntar hacia abajo y hacia afuera.',
+                        'Agarre Supino Cerrado: Mayor reclutamiento de la porción inferior del Dorsal Ancho y máxima asistencia del Bíceps.',
+                        'Agarre Neutro (Martillo): Posición cómoda que permite la mayor activación del Redondo Mayor y una menor tensión en el hombro.'
+                    ]},
+                    { id: 'do2', name: 'Remo con Barra Inclinado', type: 'Compuesto', biomechanics: 'Excelente para el "grosor" de la espalda (Trapecios, Romboides y Erectores). La posición del tronco (ángulo de inclinación) es vital para determinar el enfoque.',
+                      variants: [
+                        'Remo Pendlay (Tronco Horizontal): El tronco está casi paralelo al suelo. Movimiento explosivo que enfoca el Trapecio y los Romboides.',
+                        'Remo Inclinado Estándar (45°): Trabajo más equilibrado entre Dorsal Ancho y Romboides. Permite levantar más peso.',
+                        'Agarre Supino: Desplaza el trabajo a la porción inferior del Dorsal Ancho y da mayor flexión al bíceps.'
+                    ]},
+                    { id: 'do3', name: 'Remo en Máquina / Polea Baja', type: 'Compuesto', biomechanics: 'Permite un control y aislamiento superior al remo libre, ya que la carga es constante. El jalón debe dirigirse hacia el abdomen bajo.',
+                      variants: [
+                        'Agarre Cerrado (V): Enfoque máximo en el grosor central (Romboides y Trapecio Medio). Se tira con los codos hacia atrás.',
+                        'Agarre Abierto (Pronado): Mayor enfoque en el Dorsal Ancho superior y posterior.',
+                        'Remo Unilateral (con mancuerna/polea): Permite estirar profundamente el dorsal en la fase excéntrica, corrigiendo desequilibrios musculares.'
+                    ]},
+                    { id: 'do4', name: 'Pull-over con Mancuerna', type: 'Simple', biomechanics: 'Un ejercicio de estiramiento que trabaja la cabeza larga del Pectoral y el Dorsal Ancho. Es ideal para expandir la caja torácica y mejorar la movilidad del hombro. La parte excéntrica es la más importante.',
+                      variants: [
+                        'Tumbado en Banco (Horizontal): Máximo estiramiento del Dorsal y Pectoral.',
+                        'En Máquina (Pull-over Machine): Permite mayor control y tensión constante, aislando el Dorsal Ancho.'
+                    ]},
+                ]
+            },
+            'Hombros': {
+                icon: '🛡️',
+                description: 'Músculos principales: Deltoides (Anterior, Medio, Posterior). Estabilizadores: Manguito Rotador. Función clave: Abducción, Flexión y Extensión del hombro.',
+                exercises: [
+                    { id: 'ho1', name: 'Press Militar (Overhead Press)', type: 'Compuesto', biomechanics: 'Prioriza Deltoides Anterior y Medio. Es un gran constructor de fuerza general. La clave es la activación del core y glúteos para evitar la hiperextensión lumbar.',
+                      variants: [
+                        'De Pie (Barra): Máxima activación del Core y más demanda de estabilización general.',
+                        'Sentado (Mancuernas): Mayor aislamiento de los deltoides, pero menor contribución del tren inferior.',
+                        'Press Trasnuca: Mayor activación del Deltoides Medio, pero con un riesgo potencial en la articulación del hombro si no hay suficiente movilidad.'
+                    ]},
+                    { id: 'ho2', name: 'Elevaciones Laterales', type: 'Simple', biomechanics: 'Aísla el Deltoides Medio (cabeza lateral), que es el principal músculo para la amplitud. La trayectoria debe ser ligeramente hacia adelante (30° del plano frontal) para evitar el pinzamiento del hombro.',
+                      variants: [
+                        'Con Mancuernas: La resistencia es máxima en la parte superior (90°). Usar peso moderado y no superar los 90 grados.',
+                        'En Polea Baja: Mantiene la tensión constante en el Deltoides Medio, especialmente en la fase inicial del movimiento (posición estirada).',
+                        'Inclinado Lateral Tumbado: Permite una carga máxima en el Deltoides Medio, ya que el peso se mantiene elevado durante todo el recorrido.'
+                    ]},
+                    { id: 'ho3', name: 'Pájaros / Elevación Posterior', type: 'Simple', biomechanics: 'Aísla el Deltoides Posterior. Es crucial para el equilibrio y la salud del hombro. La clave es pensar en "separar" los codos en lugar de "levantar".',
+                      variants: [
+                        'Inclinado en Banco (Pájaros): Máximo aislamiento al eliminar la tensión de la espalda baja.',
+                        'Polea o Máquina Invertida (Face Pull): Combina la abducción posterior con la rotación externa, excelente para fortalecer el manguito rotador y la postura.'
+                    ]},
+                ]
+            },
+            'Brazos': {
+                icon: '💪',
+                description: 'Bíceps (Flexión del codo); Tríceps (Extensión del codo). El desarrollo de la masa del brazo se debe en 2/3 partes al Tríceps.',
+                exercises: [
+                    { id: 'br1', name: 'Curl de Bíceps', type: 'Simple', biomechanics: 'Trabaja el Bíceps Braquial y el Braquial Anterior (bajo el bíceps). El control excéntrico es vital. Evitar el impulso o balanceo del tronco (cheating).',
+                      variants: [
+                        'Barra Z (Énfasis Bíceps): La barra Z reduce la tensión en la muñeca, permitiendo mayor carga.',
+                        'Mancuernas Sentado Inclinado: Excelente para estirar la Cabeza Larga del Bíceps, maximizando el crecimiento.',
+                        'Curl Predicador: Elimina la inercia, aislando totalmente el bíceps y poniendo máxima tensión en la fase inicial (estiramiento).'
+                    ]},
+                    { id: 'br2', name: 'Extensión de Tríceps sobre la Cabeza', type: 'Simple', biomechanics: 'Esta variante es la más efectiva para la Cabeza Larga del Tríceps. Al extender el hombro, la Cabeza Larga está pre-estirada y se activa más para ayudar a la extensión del codo.',
+                      variants: [
+                        'Copa con Mancuerna (Bilateral o Unilateral): Permite una extensión más segura del codo.',
+                        'Cuerda en Polea Alta (por encima de la cabeza): Ofrece tensión constante y minimiza el riesgo de dejar caer el peso.'
+                    ]},
+                    { id: 'br3', name: 'Press Francés / Skullcrushers', type: 'Simple', biomechanics: 'Trabaja las cabezas Lateral y Larga del Tríceps. Es un movimiento de aislamiento. Se debe bajar la barra hacia la frente o detrás de la cabeza, manteniendo los codos fijos.',
+                      variants: [
+                        'Barra Z (Acostado): Más cómodo para las muñecas. Enfoca las cabezas medial y lateral.',
+                        'Con Mancuernas: Permite mayor libertad articular, pero el peso debe ser menor.'
+                    ]},
+                    { id: 'br4', name: 'Curl de Martillo (Hammer Curl)', type: 'Simple', biomechanics: 'Trabaja el Braquiorradial y la Cabeza Larga del Bíceps. Este ejercicio es clave para el grosor del antebrazo y del brazo en general.',
+                      variants: [
+                        'Con Mancuernas: La opción más común, se puede hacer de pie o sentado.',
+                        'Curl Invertido (Agarre Prono): Enfoca los antebrazos y el Braquial Anterior. Requiere menos peso.'
+                    ]},
+                ]
+            },
+            'Piernas': {
+                icon: '🦵',
+                description: 'Cuádriceps (Vasto interno/externo, Recto femoral), Isquiotibiales (Bíceps femoral, Semitendinoso, Semimembranoso) y Glúteos (Mayor, Medio).',
+                exercises: [
+                    { id: 'pi1', name: 'Sentadilla (Squat)', type: 'Compuesto', biomechanics: 'El ejercicio más anabólico. La profundidad (por debajo del paralelo) es clave para maximizar la activación del Glúteo Mayor y el Vasto Interno (el "lágrima").',
+                      variants: [
+                        'Sentadilla Alta (Barra alta): Mayor verticalidad, mayor enfoque en el Cuádriceps.',
+                        'Sentadilla Baja (Barra baja): Mayor inclinación del tronco, mayor reclutamiento de la Cadena Posterior (Glúteos e Isquiotibiales).',
+                        'Sentadilla Frontal: Máxima verticalidad, aísla casi totalmente el Cuádriceps, limitando la carga por la fuerza del core.'
+                    ]},
+                    { id: 'pi2', name: 'Prensa de Piernas', type: 'Compuesto', biomechanics: 'Permite un alto volumen de trabajo sin la carga axial en la columna de la sentadilla. La posición de los pies manipula el enfoque muscular.',
+                      variants: [
+                        'Pies Altos: Reduce la flexión de rodilla, maximizando la flexión de cadera, lo que desplaza el esfuerzo hacia los Glúteos e Isquiotibiales.',
+                        'Pies Bajos y Juntos: Aumenta la flexión de rodilla, enfatizando el Cuádriceps, especialmente el Vasto Externo. (Riesgo en la rodilla: no bloquear).',
+                        'Pies Separados y Ligeramente Hacia Afuera: Mayor trabajo de los Aductores y el Vasto Interno.'
+                    ]},
+                    { id: 'pi3', name: 'Peso Muerto Rumano (RDL)', type: 'Compuesto', biomechanics: 'Específico para Isquiotibiales (femorales) y Glúteos. Es un movimiento de "bisagra de cadera" donde la rodilla apenas se flexiona. La espalda debe mantenerse neutral y la barra cerca del cuerpo.',
+                      variants: [
+                        'Con Barra: Permite mayor carga. El estiramiento máximo ocurre en el punto más bajo sin curvar la espalda.',
+                        'Con Mancuernas: Ideal para trabajar la fuerza de agarre y asegurar un rango de movimiento unilateral más profundo si es necesario.'
+                    ]},
+                    { id: 'pi4', name: 'Leg Curls y Extensiones', type: 'Simple', biomechanics: 'Aislamiento puro para la parte anterior y posterior del muslo. Permite un trabajo de alta fatiga metabólica.',
+                      variants: [
+                        'Extensión de Cuádriceps (Sentado): Aísla el Cuádriceps. Apuntar los pies hacia afuera enfatiza el Vasto Interno, hacia adentro el Vasto Externo.',
+                        'Curl de Isquiotibiales Sentado: Superior a la versión tumbada, ya que la cadera está flexionada, estirando la cabeza larga de los isquiotibiales al máximo.'
+                    ]},
+                ]
+            },
+            'Abdominales y Lumbar': {
+                icon: '🧱',
+                description: 'Core: Recto Abdominal (Flexión de Columna), Oblicuos (Rotación y Flexión Lateral) y Erectores Espinales (Extensión y estabilidad).',
+                exercises: [
+                    { id: 'ab1', name: 'Contracciones en Polea Alta', type: 'Simple', biomechanics: 'El mejor ejercicio para sobrecargar el Recto Abdominal, ya que la resistencia es constante y vertical. El movimiento es una flexión de la columna, no solo de cadera.',
+                      variants: [
+                        'Arrodillado (Estándar): Permite aislar el recto abdominal al fijar la parte inferior del cuerpo.',
+                        'De Pie: Mayor demanda de control de la estabilidad del tronco, similar a un ejercicio de anti-extensión.'
+                    ]},
+                    { id: 'ab2', name: 'Elevaciones de Piernas Colgado', type: 'Compuesto', biomechanics: 'Trabajo intenso para la musculatura de la cadera (Iliopsoas) y abdominal inferior. Para maximizar el recto abdominal, es crucial realizar una "retroversión pélvica" (elevar la pelvis) al final del movimiento.',
+                      variants: [
+                        'Rodillas al Pecho: Nivel intermedio. Concentrarse en el movimiento de la pelvis.',
+                        'Puntas a la Barra: Nivel avanzado. Requiere gran flexibilidad de isquiotibiales y fuerza abdominal pura.'
+                    ]},
+                    { id: 'ab3', name: 'Plancha (Plank) y Variantes', type: 'Isométrico', biomechanics: 'Máximo trabajo isométrico (anti-extensión) para el core. Fortalece los músculos profundos del tronco, esenciales para la transferencia de fuerza y prevención de dolor lumbar.',
+                      variants: [
+                        'Plancha Lateral (Side Plank): Máximo trabajo para Oblicuos y Cuadrado Lumbar (músculo clave para la estabilidad lateral).',
+                        'Plancha con Deslizamiento (Slider Plank): Añade un componente dinámico de anti-extensión al deslizar los codos hacia adelante y atrás.'
+                    ]},
+                    { id: 'ab4', name: 'Hiperextensión de Tronco (Lumbar)', type: 'Compuesto', biomechanics: 'Trabaja los Erectores Espinales y los Glúteos. Es fundamental para la fuerza y salud de la parte baja de la espalda. Evitar el rango de movimiento excesivo en hiperextensión.',
+                      variants: [
+                        'Banco a 45°: Estándar para enfocarse en la extensión lumbar.',
+                        'Banco Horizontal (Good Mornings en máquina): Permite mayor control del rango de movimiento y trabaja también los glúteos.'
+                    ]},
+                ]
+            }
+        };
+
+        const terminology = [
+            { term: '1RM (One Repetition Max)', meaning: 'La máxima carga que puedes levantar una sola vez.', explanation: 'Se utiliza para establecer los porcentajes de entrenamiento. Es la base para programar la fuerza máxima (85-100% de 1RM).', type: 'Carga' },
+            { term: 'ROM (Range of Motion)', meaning: 'El recorrido completo que realiza una articulación.', explanation: 'Un ROM completo maximiza la activación de fibras en todo el rango, promoviendo mayor hipertrofia y movilidad. El estiramiento bajo carga es un motor de crecimiento.', type: 'Técnica' },
+            { term: 'RPE (Rate of Perceived Exertion)', meaning: 'Escala de Esfuerzo Percibido (1 a 10).', explanation: 'Mide qué tan cerca estás del fallo. RPE 9 significa que podrías haber hecho 1 repetición más antes de fallar. Útil para la autorregulación.', type: 'Intensidad' },
+            { term: 'Cadencia Excéntrica', meaning: 'La velocidad de la fase de descenso o estiramiento del músculo.', explanation: 'Una cadencia lenta (ej. 3 segundos) en la fase excéntrica es superior para generar daño muscular controlado, clave en la hipertrofia.', type: 'Técnica' },
+            { term: 'TUT (Time Under Tension)', meaning: 'Tiempo que el músculo permanece bajo carga durante una serie.', explanation: 'Mantener un TUT elevado (40-60 segundos por serie) es un factor determinante para generar estrés metabólico, optimizando la hipertrofia sarcoplasmática.', type: 'Volumen' },
+            { term: 'Retracción Escapular', meaning: 'Juntar y bajar las escápulas (omóplatos).', explanation: 'Fundamental en ejercicios de empuje (Press de Banca, Press Militar) para estabilizar la articulación del hombro, proteger el manguito rotador y permitir una base sólida.', type: 'Técnica' },
+        ];
+
+
+        const muscleButtonsContainer = document.getElementById('muscle-buttons');
+        const exerciseListPanel = document.getElementById('exercise-list-panel');
+        const exerciseDetailPanel = document.getElementById('exercise-detail-panel');
+        const listPlaceholder = document.getElementById('list-placeholder-message');
+        const detailPlaceholder = document.getElementById('detail-placeholder-message');
+        const terminologyGrid = document.getElementById('terminology-grid');
+
+        let currentMuscle = null;
+
+        // 0. RENDERIZAR TERMINOLOGÍA
+        function renderTerminology() {
+            terminology.forEach(term => {
+                const card = document.createElement('div');
+                card.className = 'bg-gray-100 p-5 rounded-xl border-l-4 border-blue-500 shadow-sm transition hover:shadow-md';
+                card.innerHTML = `
+                    <h4 class="text-xl font-extrabold text-blue-700 mb-1">${term.term} <span class="text-sm font-normal text-gray-500">(${term.type})</span></h4>
+                    <p class="text-gray-900 font-semibold mb-2">${term.meaning}</p>
+                    <p class="text-sm text-gray-600">${term.explanation}</p>
+                `;
+                terminologyGrid.appendChild(card);
+            });
+        }
+
+
+        // 1. RENDERIZAR BOTONES DE GRUPOS MUSCULARES
+        function renderMuscleButtons() {
+            Object.keys(detailedExerciseData).forEach(muscleName => {
+                const button = document.createElement('button');
+                button.textContent = `${detailedExerciseData[muscleName].icon} ${muscleName}`;
+                button.className = 'muscle-button bg-white text-gray-800 font-semibold py-3 px-4 rounded-xl shadow transition duration-200 text-sm md:text-base hover:bg-teal-50 hover:border-teal-400';
+                button.setAttribute('data-muscle', muscleName);
+                button.onclick = () => showMuscleList(muscleName);
+                muscleButtonsContainer.appendChild(button);
+            });
+        }
+
+        // 2. MOSTRAR LA LISTA DE EJERCICIOS DEL MÚSCULO SELECCIONADO
+        function showMuscleList(muscleName, callback = null) {
+            const data = detailedExerciseData[muscleName];
+            currentMuscle = muscleName;
+
+            // Actualizar botones de músculo
+            document.querySelectorAll('.muscle-button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.querySelector(`[data-muscle="${muscleName}"]`).classList.add('active');
+
+            // Ocultar placeholders
+            listPlaceholder.classList.add('hidden');
+            detailPlaceholder.classList.remove('hidden');
+            
+            // Mostrar info general del grupo muscular
+            exerciseDetailPanel.innerHTML = `
+                <h3 class="text-3xl font-extrabold text-gray-900 mb-2">${muscleName}</h3>
+                <p class="text-lg text-teal-600 mb-6">${data.description}</p>
+                <div class="p-4 bg-blue-50 rounded-xl border-l-4 border-blue-400">
+                    <p class="text-gray-700 font-semibold">Instrucción: Selecciona un ejercicio de la lista izquierda para ver el análisis de sus variantes de ejecución y enfoque biomecánico específico.</p>
+                </div>
+            `;
+
+
+            let listContent = `
+                <h3 class="text-xl font-bold text-teal-700 mb-4">${muscleName} Ejercicios</h3>
+                <div class="space-y-3" id="current-exercise-list">
+            `;
+
+            data.exercises.forEach((ex) => {
+                listContent += `
+                    <div class="exercise-item bg-white p-4 rounded-xl shadow-sm border-l-8 border-gray-100 hover:border-teal-400" data-exercise-id="${ex.id}" onclick="showExerciseDetail('${ex.id}')">
+                        <strong class="text-base text-gray-900 block">${ex.name}</strong>
+                        <span class="text-xs font-semibold px-2 py-0.5 rounded-full ${ex.type === 'Compuesto' || ex.type === 'Isométrico' ? 'bg-blue-100 text-blue-700' : 'bg-green-100 text-green-700'}">
+                            ${ex.type}
+                        </span>
+                    </div>
+                `;
+            });
+
+            listContent += '</div>';
+            
+            // Reemplazar contenido con una transición
+            exerciseListPanel.style.opacity = 0;
+            setTimeout(() => {
+                exerciseListPanel.innerHTML = listContent;
+                exerciseListPanel.style.opacity = 1;
+                
+                if (callback) {
+                    callback();
+                }
+            }, 100);
+        }
+
+        // 3. MOSTRAR EL DETALLE DEL EJERCICIO SELECCIONADO
+        window.showExerciseDetail = function(exerciseId) {
+            const data = detailedExerciseData[currentMuscle].exercises.find(ex => ex.id === exerciseId);
+            if (!data) return;
+
+            // Limpiar y aplicar clase activa al elemento de la lista
+            document.querySelectorAll('.exercise-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            const activeItem = document.querySelector(`[data-exercise-id="${exerciseId}"]`);
+            if (activeItem) {
+                activeItem.classList.add('active');
+            } else {
+                console.error(`Error: No se encontró el elemento con data-exercise-id="${exerciseId}".`);
+                return;
+            }
+
+            detailPlaceholder.classList.add('hidden');
+
+            let detailContent = `
+                <h3 class="text-3xl font-extrabold text-teal-700 mb-4">${data.name}</h3>
+                <div class="flex space-x-4 text-sm font-medium mb-6">
+                    <span class="px-4 py-1 rounded-full ${data.type === 'Compuesto' || data.type === 'Isométrico' ? 'bg-blue-600 text-white' : 'bg-green-600 text-white'}">${data.type}</span>
+                </div>
+                
+                <div class="space-y-6">
+                    <!-- Explicación Biomecánica Detallada -->
+                    <div class="bg-red-50 p-5 rounded-xl border-l-4 border-red-500 shadow-inner">
+                        <strong class="text-xl text-red-700 block mb-2">Análisis Biomecánico y Consejos Clave:</strong>
+                        <p class="text-gray-700">${data.biomechanics}</p>
+                    </div>
+
+                    <!-- Lista de Variantes -->
+                    <div>
+                        <strong class="text-xl text-gray-800 block mb-3 border-b pb-2">Variantes de Ejecución y Énfasis Muscular:</strong>
+                        <ul class="space-y-3 text-gray-700">
+                            ${data.variants.map(v => `
+                                <li class="flex items-start bg-gray-50 p-3 rounded-lg border border-gray-100">
+                                    <svg class="w-5 h-5 text-teal-500 mr-2 mt-1 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                                    ${v}
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+                </div>
+            `;
+            
+            // Reemplazar contenido con una transición
+            exerciseDetailPanel.style.opacity = 0;
+            setTimeout(() => {
+                exerciseDetailPanel.innerHTML = detailContent;
+                exerciseDetailPanel.style.opacity = 1;
+            }, 100);
+        }
+
+        // Inicializar la aplicación al cargar la página
+        window.onload = function() {
+            renderTerminology(); // Cargar la nueva sección de términos
+            renderMuscleButtons();
+            
+            // Cargar Pectorales por defecto, y luego el Press de Banca.
+            showMuscleList('Pectorales', () => {
+                showExerciseDetail('pe1'); 
+            });
+        };
+    </script>
+</body>
+</html>
